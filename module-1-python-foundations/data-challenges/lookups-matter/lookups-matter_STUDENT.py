@@ -113,7 +113,7 @@ print("dict pays off at swipe:", pays_off_at)
 print("morning totals | linear:", linear_running, "| dict:", dict_running)
 
 # Step 3, answer 1:
-# 
+#  I predict the dictionary total will first drop below the linear total at swipe 2 or 3.
 # Step 3, answer 2:
 # The door does the same job over and over: take an ID and find that member.
 # Step 3, answer 3:
