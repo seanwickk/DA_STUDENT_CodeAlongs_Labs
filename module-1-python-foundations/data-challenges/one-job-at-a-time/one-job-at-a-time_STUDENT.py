@@ -116,7 +116,7 @@ def run_pipeline(in_path, out_path, summarize):
         ok, reason = validate_donation(record)
         if ok:
             kept.append(record)
-        return export_summary(summarize(kept), out_path)
+    return export_summary(summarize(kept), out_path)
     # TODO: add a one-sentence docstring naming its one job
     # TODO: assign `kept` to [] and loop over read_donations(in_path)
     # TODO: append each record that validate_donation() passes to `kept`
