@@ -8,7 +8,12 @@ with open(DATA_FILE) as f:
 
 
 # ===== Day 1 =====
-
+#  answer 1:
+# one row shows a employee clocking into work with a special id, name, hours, and pay rate.
+#  answer 2:
+# hours and rates are numbers while name and day are text
+# answer 3:
+# pay rates seem to vary and are not consistent.
 # Step 1: Follow the TypeError in `weekly_hours()` Back to Its Cause
 # TODO: run the file as given and read the traceback from the bottom up
 # TODO: add print(repr(hours)) as the first line of add_hours(); run again
@@ -33,12 +38,16 @@ def weekly_hours(lines, emp_id):
 print("Rosa Alvarez, weekly hours:", weekly_hours(lines, "E101"))
 
 # Step 1, answer 1:
-# one row shows a employee clocking into work with a special id, name, hours, and pay rate.
-# Step 1, answer 2:
-# hours and rates are numbers while name and day are text
-# Step 1, answer 3:
-# pay rates seem to vary and are not consistent.
+# Rosa's weekly hours (E101) added up by hand = 40
 
+# Step 1, answer 2:
+# - The last line of the traceback tells you the exact error name and message (TypeError).
+# - Each block above it shows the call stack: which function called which, and the line that was running.
+# - I learned this from reading the traceback from the bottom up (as taught in class / Day 10).
+
+# Step 1, answer 3:
+# The traceback ended in the add_hours() function on the line `return total + hours`.
+# The real bug was the line in weekly_hours() that was reading the wrong column (or missing int()).
 
 # Step 2: Trace the ZeroDivisionError Back to the Hand-Typed Staff List
 # TODO: run the file as given; note the last ID that printed
@@ -53,18 +62,16 @@ def days_worked(lines, emp_id):
             days = days + 1
     return days
 
-
-staff = ["E101", "E102", "E103", "E104", "E105"]
-for emp_id in staff:
-    hours = weekly_hours(lines, emp_id)
-    days = days_worked(lines, emp_id)
-    print(emp_id, "| hours:", hours, "| days:", days,
-          "| average per day:", hours / days)
-
+staff = []
+for row in lines[1:]:
+    emp_id = row.split(",")[0]
+    if emp_id not in staff:
+        staff.append(emp_id)
+print("employees in the file:", len(staff))
 # Step 2, answer 1:
-#5
+# By eye i counted 5 employees in the csv
 # Step 2, answer 2:
-# it was stopping at the third employee
+# it was stopping at the third employee the id was E103.
 # Step 2, answer 3:
 # the bug lived inside the list E104 should have been E106
 
@@ -104,7 +111,7 @@ for emp in employee_ids:
 # Step 3, answer 2:
 # Total held the entire time someone worked and added that to the next count
 # Step 3, answer 3:
-#Rosa had went first so total actually started as 0 which everyones was meant to but Priya had everyone elses hour added.
+#Rosa had went first so total actually started as 0 which everyones was meant to but Priya had everyone elses hour added all toggether.
 
 
 # Step 4: Fix Two Overtime Bugs That Overpay the Firm by $1,810 a Week
