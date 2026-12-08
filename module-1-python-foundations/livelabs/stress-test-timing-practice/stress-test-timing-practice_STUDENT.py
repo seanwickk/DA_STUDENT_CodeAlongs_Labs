@@ -28,11 +28,13 @@ SUBMIT
     into the LMS.
 """
 
-# ===== Step 1: Generate Batches of Your Own Day 15 Class at Three Sizes (10, 1,000, and 100,000) =====
-# Use your own class from Day 15's lab - your batch should be full of YOUR
-# objects, not a shared template's.
+# ===== Step 1: Generate Batches of Your Class at Three Sizes (10, 1,000, and 100,000) =====
+# Any class works: your own from Day 15's lab, a new one, or the sample
+# LibraryTool on today's slides.
 
-# TODO: Generate Batches of Your Own Day 15 Class at Three Sizes (10, 1,000, and 100,000)
+import random
+
+# Generate batches of the student's Day 15 class at three sizes.
 class number_work:
     def __init__(self, numbers_100, numbers_1000, numbers_1000000):
         self.numbers_100 = numbers_100
@@ -46,13 +48,29 @@ batches = [
     number_work(300, 3000, 3000000)
     
 ]
-    
 
 # ===== Step 2: Write Two Searches Over That Batch - a Linear Scan and a Dict Lookup - and Confirm They Agree =====
 # Same two functions Day 16's lecture wrote over SupplyItem - now over your
 # own class and a much bigger batch.
 
-# TODO: Write Two Searches Over That Batch - a Linear Scan and a Dict Lookup - and Confirm They Agree
+def find_by_name_linear(batch, name):
+    # TODO: loop over batch, one object at a time
+    # TODO: if the object's name equals name, return the object
+    # TODO: after the loop, return None (nothing matched)
+    pass
+
+
+def build_lookup(batch):
+    # TODO: return a dict: {obj.name: obj for obj in batch}
+    # TODO: (use your class's real name attribute, e.g. tool_name)
+    pass
+
+
+# TODO: lookup = build_lookup(large_batch)
+# TODO: pick a name you know is in large_batch, like "Tool99999"
+# TODO: print what find_by_name_linear returns for that name
+# TODO: print what lookup.get() returns for the same name
+# TODO: check both printed lines show the same object
 
 def linear_scan(batches, numbers_100):
     for items in batches:
@@ -75,7 +93,6 @@ print(Numeric_display.numbers_100,)
 # Predict the pattern before running: which column should grow as size
 # grows, and which should stay roughly flat?
 
-# TODO: Put a Stopwatch on Both Searches at All Three Sizes and Record the Numbers
 import time
 
 input("start time")
